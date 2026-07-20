@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>[The_downs]-[BBS] - 🐱avatars👤</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+
+    <style>
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-normal-400.woff2");
+            font-family: gg sans;
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-normal-500.woff2");
+            font-family: gg sans;
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-normal-600.woff2");
+            font-family: gg sans;
+            font-weight: 600;
+            font-style: normal;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-normal-700.woff2");
+            font-family: gg sans;
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-normal-800.woff2");
+            font-family: gg sans;
+            font-weight: 800;
+            font-style: normal;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-italic-400.woff2");
+            font-family: gg sans;
+            font-weight: 400;
+            font-style: italic;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-italic-500.woff2");
+            font-family: gg sans;
+            font-weight: 500;
+            font-style: italic;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-italic-600.woff2");
+            font-family: gg sans;
+            font-weight: 600;
+            font-style: italic;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-italic-700.woff2");
+            font-family: gg sans;
+            font-weight: 700;
+            font-style: italic;
+        }
+        @font-face {
+            src: url("https://cdn.jsdelivr.net/gh/Tyrrrz/DiscordFonts@master/ggsans-italic-800.woff2");
+            font-family: gg sans;
+            font-weight: 800;
+            font-style: italic;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #36393e;
+            color: #dcddde;
+            font-family: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            font-weight: 400;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: #00aff4;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            object-fit: contain;
+            image-rendering: high-quality;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        .preamble {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            max-width: 100%;
+            padding: 1rem;
+        }
+
+        .preamble__guild-icon-container {
+            grid-column: 1;
+        }
+
+        .preamble__guild-icon {
+            max-width: 88px;
+            max-height: 88px;
+        }
+
+        .preamble__entries-container {
+            grid-column: 2;
+            margin-left: 1rem;
+        }
+
+        .preamble__entry {
+            margin-bottom: 0.15rem;
+            color: #ffffff;
+            font-size: 1.4rem;
+        }
+
+        .preamble__entry--small {
+            font-size: 1rem;
+        }
+
+        .chatlog {
+            padding: 1rem 0;
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chatlog__message-group {
+            margin-bottom: 1rem;
+        }
+
+        .chatlog__message-container {
+            background-color: transparent;
+            transition: background-color 1s ease;
+        }
+
+        .chatlog__message-container--highlighted {
+            background-color: rgba(114, 137, 218, 0.2);
+        }
+
+        .chatlog__message-container--pinned {
+            background-color: rgba(249, 168, 37, 0.05);
+        }
+
+        .chatlog__message {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            padding: 0.15rem 0;
+            direction: ltr;
+            unicode-bidi: bidi-override;
+        }
+
+        .chatlog__message:hover {
+            background-color: #32353b;
+        }
+
+        .chatlog__message:hover .chatlog__short-timestamp {
+            display: block;
+        }
+
+        .chatlog__message-aside {
+            grid-column: 1;
+            width: 72px;
+            padding: 0.15rem 0.15rem 0 0.15rem;
+            text-align: center;
+        }
+
+        .chatlog__reply-symbol {
+            height: 10px;
+            margin: 6px 4px 4px 36px;
+            border-left: 2px solid #4f545c;
+            border-top: 2px solid #4f545c;
+            border-radius: 8px 0 0 0;
+        }
+
+        .chatlog__avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .chatlog__short-timestamp {
+            display: none;
+            color: #a3a6aa;
+            font-size: 0.75rem;
+            font-weight: 500;
+            direction: ltr;
+            unicode-bidi: bidi-override;
+        }
+
+        .chatlog__message-primary {
+            grid-column: 2;
+            min-width: 0;
+        }
+
+        .chatlog__reply {
+            display: flex;
+            margin-bottom: 0.15rem;
+            align-items: center;
+            color: #b5b6b8;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chatlog__reply-avatar {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.25rem;
+            border-radius: 50%;
+        }
+
+        .chatlog__reply-author {
+            margin-right: 0.3rem;
+            font-weight: 600;
+        }
+
+        .chatlog__reply-content {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chatlog__reply-link {
+            cursor: pointer;
+        }
+
+        .chatlog__reply-link * {
+            display: inline;
+            pointer-events: none;
+        }
+
+        .chatlog__reply-link .chatlog__markdown-quote {
+            display: inline;
+        }
+
+        .chatlog__reply-link .chatlog__markdown-pre {
+            display: inline;
+        }
+
+        .chatlog__reply-link:hover {
+            color: #ffffff;
+        }
+
+        .chatlog__reply-link:hover *:not(.chatlog__markdown-spoiler) {
+            color: inherit;
+        }
+
+        .chatlog__reply-edited-timestamp {
+            margin-left: 0.25rem;
+            color: #a3a6aa;
+            font-size: 0.75rem;
+            font-weight: 500;
+            direction: ltr;
+            unicode-bidi: bidi-override;
+        }
+
+        .chatlog__system-notification-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .chatlog__system-notification-author {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .chatlog__system-notification-content {
+            color: #96989d;
+        }
+
+        .chatlog__system-notification-link {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .chatlog__system-notification-timestamp {
+            margin-left: 0.3rem;
+            color: #a3a6aa;
+            font-size: 0.75rem;
+            font-weight: 500;
+            direction: ltr;
+            unicode-bidi: bidi-override;
+        }
+
+        .chatlog__system-notification-timestamp a {
+            color: inherit;
+        }
+
+        .chatlog__header {
+            margin-bottom: 0.1rem;
+        }
+
+        .chatlog__author {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .chatlog__author-tag {
+            position: relative;
+            top: -0.1rem;
+            margin-left: 0.3rem;
+            padding: 0.05rem 0.3rem;
+            border-radius: 3px;
+            background-color: #5865F2;
+            color: #ffffff;
+            font-size: 0.625rem;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .chatlog__timestamp {
+            margin-left: 0.3rem;
+            color: #a3a6aa;
+            font-size: 0.75rem;
+            font-weight: 500;
+            direction: ltr;
+            unicode-bidi: bidi-override;
+        }
+
+        .chatlog__timestamp a {
+            color: inherit;
+        }
+
+        .chatlog__content {
+            padding-right: 1rem;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .chatlog__edited-timestamp {
+            margin-left: 0.15rem;
+            color: #a3a6aa;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .chatlog__attachment {
+            position: relative;
+            width: fit-content;
+            margin-top: 0.3rem;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .chatlog__attachment--hidden {
+            cursor: pointer;
+            box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.1);
+        }
+
+        .chatlog__attachment--hidden * {
+            pointer-events: none;
+        }
+
+        .chatlog__attachment-spoiler-caption {
+            display: none;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            z-index: 999;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #dcddde;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05rem;
+        }
+
+        .chatlog__attachment--hidden .chatlog__attachment-spoiler-caption {
+            display: block;
+        }
+
+        .chatlog__attachment--hidden:hover .chatlog__attachment-spoiler-caption {
+            color: #fff;
+        }
+
+        .chatlog__attachment-media {
+            max-width: 45vw;
+            max-height: 500px;
+            vertical-align: top;
+            border-radius: 3px;
+        }
+
+        .chatlog__attachment--hidden .chatlog__attachment-media {
+            filter: blur(44px);
+        }
+
+        .chatlog__attachment-generic {
+            max-width: 520px;
+            width: 100%;
+            height: 40px;
+            padding: 10px;
+            border: 1px solid #292b2f;
+            border-radius: 3px;
+            background-color: #2f3136;
+            overflow: hidden;
+        }
+
+        .chatlog__attachment--hidden .chatlog__attachment-generic {
+            filter: blur(44px);
+        }
+
+        .chatlog__attachment-generic-icon {
+            float: left;
+            width: 30px;
+            height: 100%;
+            margin-right: 10px;
+        }
+
+        .chatlog__attachment-generic-size {
+            color: #72767d;
+            font-size: 12px;
+        }
+
+        .chatlog__attachment-generic-name {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .chatlog__embed {
+            display: flex;
+            margin-top: 0.3rem;
+            max-width: 520px;
+        }
+
+        .chatlog__embed-color-pill {
+            flex-shrink: 0;
+            width: 0.25rem;
+            border-top-left-radius: 3px;
+            border-bottom-left-radius: 3px;
+        }
+
+        .chatlog__embed-color-pill--default {
+            background-color: #202225;
+        }
+
+        .chatlog__embed-content-container {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 0.6rem;
+            border: 1px solid rgba(46, 48, 54, 0.6);
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+            background-color: rgba(46, 48, 54, 0.3);
+        }
+
+        .chatlog__embed-content {
+            display: flex;
+            width: 100%;
+        }
+
+        .chatlog__embed-text {
+            flex: 1;
+        }
+
+        .chatlog__embed-author-container {
+            display: flex;
+            margin-bottom: 0.5rem;
+            align-items: center;
+        }
+
+        .chatlog__embed-author-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .chatlog__embed-author {
+            color: #ffffff;
+            font-size: 0.875rem;
+            font-weight: 600;
+            direction: ltr;
+            unicode-bidi: bidi-override;
+        }
+
+        .chatlog__embed-author-link {
+            color: #ffffff;
+        }
+
+        .chatlog__embed-title {
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .chatlog__embed-description {
+            color: #dcddde;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .chatlog__embed-fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 0.5rem;
+        }
+
+        .chatlog__embed-field {
+            flex: 0;
+            min-width: 100%;
+            max-width: 506px;
+            padding-top: 0.6rem;
+            font-size: 0.875rem;
+        }
+
+        .chatlog__embed-field--inline {
+            flex: 1;
+            flex-basis: auto;
+            min-width: 50px;
+        }
+
+        .chatlog__embed-field-name {
+            margin-bottom: 0.2rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .chatlog__embed-field-value {
+            color: #dcddde;
+            font-weight: 500;
+        }
+
+        .chatlog__embed-thumbnail {
+            flex: 0;
+            max-width: 80px;
+            max-height: 80px;
+            margin-left: 1.2rem;
+            border-radius: 3px;
+        }
+
+        .chatlog__embed-images {
+            display: grid;
+            margin-top: 0.6rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.25rem;
+        }
+
+        .chatlog__embed-images--single {
+            display: block;
+        }
+
+        .chatlog__embed-image {
+            object-fit: cover;
+            object-position: center;
+            max-width: 500px;
+            max-height: 400px;
+            width: 100%;
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .chatlog__embed-footer {
+            margin-top: 0.6rem;
+            color: #dcddde;
+        }
+
+        .chatlog__embed-footer-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.2rem;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+
+        .chatlog__embed-footer-text {
+            vertical-align: middle;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .chatlog__embed-generic-image {
+            object-fit: contain;
+            object-position: left;
+            max-width: 45vw;
+            max-height: 500px;
+            vertical-align: top;
+            border-radius: 3px;
+        }
+
+        .chatlog__embed-generic-video {
+            object-fit: contain;
+            object-position: left;
+            max-width: 45vw;
+            max-height: 500px;
+            vertical-align: top;
+            border-radius: 3px;
+        }
+
+        .chatlog__embed-generic-gifv {
+            object-fit: contain;
+            object-position: left;
+            max-width: 45vw;
+            max-height: 500px;
+            vertical-align: top;
+            border-radius: 3px;
+        }
+
+        .chatlog__sticker {
+            width: 180px;
+            height: 180px;
+        }
+
+        .chatlog__sticker--media {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .chatlog__reactions {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .chatlog__reaction {
+            display: flex;
+            margin: 0.35rem 0.1rem 0.1rem 0;
+            padding: 0.125rem 0.375rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background-color: #2f3136;
+            align-items: center;
+        }
+
+        .chatlog__reaction:hover {
+            border: 1px solid hsla(0,0%,100%,.2);
+            background-color: transparent;
+        }
+
+        .chatlog__reaction-count {
+            min-width: 9px;
+            margin-left: 0.35rem;
+            color: #b9bbbe;
+            font-size: 0.875rem;
+        }
+
+        .chatlog__reaction:hover .chatlog__reaction-count {
+            color: #dcddde;
+        }
+
+        .chatlog__components { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .chatlog__component-button { padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; cursor: default; text-decoration: none; border: none; }
+        .chatlog__component-button--primary { background-color: #5865f2; color: #fff; }
+        .chatlog__component-button--secondary { background-color: #4f545c; color: #fff; }
+        .chatlog__component-button--success { background-color: #2d7d46; color: #fff; }
+        .chatlog__component-button--danger { background-color: #da373c; color: #fff; }
+        .chatlog__component-button--link { background-color: #4f545c; color: #fff; }
+        .chatlog__component-button img { width: 16px; height: 16px; margin-right: 8px; }
+        
+        .chatlog__poll { background-color: #2f3136; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px; margin-top: 8px; max-width: 520px; }
+        .chatlog__poll-question { font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; }
+        .chatlog__poll-question img { width: 16px; height: 16px; margin-right: 8px; }
+        .chatlog__poll-answer { display: flex; align-items: center; justify-content: space-between; background-color: #202225; padding: 8px 12px; border-radius: 4px; margin-bottom: 8px; position: relative; overflow: hidden; }
+        .chatlog__poll-answer-inner { display: flex; align-items: center; position: relative; z-index: 1; width: 100%; }
+        .chatlog__poll-answer-text { flex: 1; display: flex; align-items: center; font-weight: 500; }
+        .chatlog__poll-answer-text img { width: 16px; height: 16px; margin-right: 8px; }
+        .chatlog__poll-answer-votes { font-size: 13px; font-weight: 600; margin-left: 12px; color: #a3a6aa; }
+        .chatlog__poll-bar { position: absolute; left: 0; top: 0; bottom: 0; background-color: #5865f2; opacity: 0.2; z-index: 0; }
+
+        .chatlog__markdown {
+            max-width: 100%;
+            line-height: 1.3;
+            overflow-wrap: break-word;
+        }
+
+        .chatlog__markdown h1 {
+            margin: 1rem 0 0.5rem;
+            color: #f2f3f5;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .chatlog__markdown h2 {
+            margin: 1rem 0 0.5rem;
+            color: #f2f3f5;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .chatlog__markdown h3 {
+            margin: 1rem 0 0.5rem;
+            color: #f2f3f5;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .chatlog__markdown h1:first-child, h2:first-child, h3:first-child {
+            margin-top: 0.5rem;
+        }
+
+        .chatlog__markdown ul, ol {
+            margin-top: 0;
+            padding-left: 1.5rem;
+        }
+
+        .chatlog__markdown li {
+            margin-top: 0.2rem;
+        }
+
+        .chatlog__markdown-quote {
+            display: flex;
+            margin-top: 0.3rem;
+        }
+
+        .chatlog__markdown-quote-border {
+            margin-right: 0.5rem;
+            border: 2px solid #4f545c;
+            border-radius: 3px;
+        }
+
+        .chatlog__markdown-quote-content {
+            padding: 0.1rem 0;
+        }
+
+        .chatlog__markdown-pre {
+            background-color: #2f3136;
+            font-family: "Consolas", "Courier New", Courier, monospace;
+        }
+
+        .chatlog__markdown-pre--multiline {
+            margin-top: 0.25rem;
+            padding: 0.5rem;
+            border: 2px solid #282b30;
+            border-radius: 5px;
+            color: #b9bbbe;
+        }
+
+        .chatlog__markdown-pre--inline {
+            padding: 2px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+        }
+
+        .chatlog__markdown-mention {
+            border-radius: 3px;
+            padding: 0 2px;
+            background-color: rgba(88, 101, 242, 0.3);
+            color: #dee0fc;
+            font-weight: 500;
+        }
+
+        .chatlog__markdown-mention:hover {
+            background-color: #5865f2;
+            color: #ffffff;
+        }
+
+        .chatlog__markdown-timestamp {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .chatlog__markdown-spoiler {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .chatlog__markdown-spoiler--hidden {
+            cursor: pointer;
+            background-color: #202225;
+            color: rgba(0, 0, 0, 0);
+        }
+
+        .chatlog__markdown-spoiler--hidden:hover {
+            background-color: rgba(32, 34, 37, 0.8);
+        }
+
+        .chatlog__markdown-spoiler--hidden::selection {
+            color: rgba(0, 0, 0, 0);
+        }
+
+        .chatlog__emoji {
+            width: 1.375em;
+            height: 1.375em;
+            margin: 0 0.06em;
+            vertical-align: -0.4em;
+        }
+
+        .chatlog__emoji--small {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .chatlog__emoji--large {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .postamble {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .postamble__entry {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="preamble">
+    <div class="preamble__guild-icon-container">
+        <img class="preamble__guild-icon" src="https://cdn.discordapp.com/icons/1168149411717714031/a1ec4b5d6de4839742618cd12b771c40.png?size=512" alt="Guild icon" loading="lazy">
+    </div>
+    <div class="preamble__entries-container">
+        <div class="preamble__entry">[The_downs]-[BBS]</div>
+        <div class="preamble__entry">🐱avatars👤</div>
+        
+    </div>
+</div>
+
+<div class="chatlog">
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1172842436452687943" class="chatlog__message-container" data-message-id="1172842436452687943">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="11.11.2023, 12:17"><a href="#chatlog__message-container-1172842436452687943">11.11.2023, 12:17</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">это типо так?</span></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1172842436159090810/c1661d988ec756b6a4a2408d523415b2df5ad0cdr1-750-1000v2_uhq_1.jpg?ex=6a5df5a3&is=6a5ca423&hm=9233c2985e466698a6636aaf8d90eddd29ba2f51816b7a89b6eff29f5f0a294e&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1172842436159090810/c1661d988ec756b6a4a2408d523415b2df5ad0cdr1-750-1000v2_uhq_1.jpg?ex=6a5df5a3&is=6a5ca423&hm=9233c2985e466698a6636aaf8d90eddd29ba2f51816b7a89b6eff29f5f0a294e&" alt="Image attachment" title="Image: c1661d988ec756b6a4a2408d523415b2df5ad0cdr1-750-1000v2_uhq_1.jpg (76.98 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1172842490789896282" class="chatlog__message-container" data-message-id="1172842490789896282">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="11.11.2023, 12:17"><a href="#chatlog__message-container-1172842490789896282">11.11.2023, 12:17</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Сюда кидаешь все что можно поставить на аватарку</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1172842559521959946" class="chatlog__message-container" data-message-id="1172842559521959946">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="11.11.2023, 12:17"><a href="#chatlog__message-container-1172842559521959946">11.11.2023, 12:17</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1172842559110909992/0228d2e63e473a6fdc6be8aadfeaab9a.png?ex=6a5df5c0&is=6a5ca440&hm=1f04da9bbcbbd55b9674c9c3b84eb85c40b0642e8ded664d5d0b315663effe61&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1172842559110909992/0228d2e63e473a6fdc6be8aadfeaab9a.png?ex=6a5df5c0&is=6a5ca440&hm=1f04da9bbcbbd55b9674c9c3b84eb85c40b0642e8ded664d5d0b315663effe61&" alt="Image attachment" title="Image: 0228d2e63e473a6fdc6be8aadfeaab9a.png (471.89 KB)" loading="lazy"></a></div></div></div></div><div id="chatlog__message-container-1172842606967935076" class="chatlog__message-container" data-message-id="1172842606967935076">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="11.11.2023, 12:17">12:17 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1172842606762405929/cb5ad889824680601125674308fb103c.jpg?ex=6a5df5cb&is=6a5ca44b&hm=1ea9300dbbd82f44a026a89c02b962815fe4bbb370df200feb3aadad95075521&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1172842606762405929/cb5ad889824680601125674308fb103c.jpg?ex=6a5df5cb&is=6a5ca44b&hm=1ea9300dbbd82f44a026a89c02b962815fe4bbb370df200feb3aadad95075521&" alt="Image attachment" title="Image: cb5ad889824680601125674308fb103c.jpg (69.74 KB)" loading="lazy"></a></div></div></div></div><div id="chatlog__message-container-1172842666992611368" class="chatlog__message-container" data-message-id="1172842666992611368">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="11.11.2023, 12:18">12:18 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1172842666753527809/zyro-image.png?ex=6a5df5da&is=6a5ca45a&hm=239d7162e365f9aa20cc4cedc675607c2135c2c45d1ba46420433f1d10695c8c&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1172842666753527809/zyro-image.png?ex=6a5df5da&is=6a5ca45a&hm=239d7162e365f9aa20cc4cedc675607c2135c2c45d1ba46420433f1d10695c8c&" alt="Image attachment" title="Image: zyro-image.png (73.63 KB)" loading="lazy"></a></div></div></div></div><div id="chatlog__message-container-1172842696285626422" class="chatlog__message-container" data-message-id="1172842696285626422">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="11.11.2023, 12:18">12:18 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1172842696084291604/98909d83dcd17854.png?ex=6a5df5e1&is=6a5ca461&hm=18352143af31f64af8e6ae4f79dec849d546bff8d6304d3e80c5d9ab05bf0358&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1172842696084291604/98909d83dcd17854.png?ex=6a5df5e1&is=6a5ca461&hm=18352143af31f64af8e6ae4f79dec849d546bff8d6304d3e80c5d9ab05bf0358&" alt="Image attachment" title="Image: 98909d83dcd17854.png (56.56 KB)" loading="lazy"></a></div></div></div></div><div id="chatlog__message-container-1172842711817125968" class="chatlog__message-container" data-message-id="1172842711817125968">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="11.11.2023, 12:18">12:18 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1172842711628394536/f25c1f82f4351217c128602a18fdacf3.jpg?ex=6a5df5e4&is=6a5ca464&hm=0c82d737109484583e01df22539da80971104d41550a89518a139ac01b629273&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1172842711628394536/f25c1f82f4351217c128602a18fdacf3.jpg?ex=6a5df5e4&is=6a5ca464&hm=0c82d737109484583e01df22539da80971104d41550a89518a139ac01b629273&" alt="Image attachment" title="Image: f25c1f82f4351217c128602a18fdacf3.jpg (6.67 KB)" loading="lazy"></a></div></div></div></div><div id="chatlog__message-container-1172842728204279818" class="chatlog__message-container" data-message-id="1172842728204279818">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="11.11.2023, 12:18">12:18 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1172842727977799690/neo-neocvy.png?ex=6a5df5e8&is=6a5ca468&hm=5530e3211c59ef885b9a0e235a291908338d55c775087e276b6c096088243ea6&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1172842727977799690/neo-neocvy.png?ex=6a5df5e8&is=6a5ca468&hm=5530e3211c59ef885b9a0e235a291908338d55c775087e276b6c096088243ea6&" alt="Image attachment" title="Image: neo-neocvy.png (113.04 KB)" loading="lazy"></a></div></div></div></div><div id="chatlog__message-container-1172842745811980379" class="chatlog__message-container" data-message-id="1172842745811980379">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="11.11.2023, 12:18">12:18 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">это все мои аватарки</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1172843216714866759" class="chatlog__message-container" data-message-id="1172843216714866759">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1172842606967935076')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="11.11.2023, 12:20"><a href="#chatlog__message-container-1172843216714866759">11.11.2023, 12:20</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">За это не спрашуйте</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1174994999570612274" class="chatlog__message-container" data-message-id="1174994999570612274">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="17.11.2023, 10:50"><a href="#chatlog__message-container-1174994999570612274">17.11.2023, 10:50</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1174994998408781884/e920403e4f73b038fb32554341ac2c3f.png?ex=6a5de15d&is=6a5c8fdd&hm=1fe8ce312b91e0762ae533460fb189d036069ff2b3697413a84403eb4c301f8a&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1174994998408781884/e920403e4f73b038fb32554341ac2c3f.png?ex=6a5de15d&is=6a5c8fdd&hm=1fe8ce312b91e0762ae533460fb189d036069ff2b3697413a84403eb4c301f8a&" alt="Image attachment" title="Image: e920403e4f73b038fb32554341ac2c3f.png (886.89 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1174994998735945728/e31bd306d63718c0979abe14654b764a.png?ex=6a5de15e&is=6a5c8fde&hm=1ea554572c4a8bca5473e1b98268fdd43b7f8ded8ad14e5bbb2f6f5e962f2784&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1174994998735945728/e31bd306d63718c0979abe14654b764a.png?ex=6a5de15e&is=6a5c8fde&hm=1ea554572c4a8bca5473e1b98268fdd43b7f8ded8ad14e5bbb2f6f5e962f2784&" alt="Image attachment" title="Image: e31bd306d63718c0979abe14654b764a.png (610.68 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1174994999105028096/253f1990d78d3aaaa75a2b77acf07933.png?ex=6a5de15e&is=6a5c8fde&hm=8417f07e2910f439f5bf16a305732fee2c9bd2bc29f993f40a9baa3ad0821b7e&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1174994999105028096/253f1990d78d3aaaa75a2b77acf07933.png?ex=6a5de15e&is=6a5c8fde&hm=8417f07e2910f439f5bf16a305732fee2c9bd2bc29f993f40a9baa3ad0821b7e&" alt="Image attachment" title="Image: 253f1990d78d3aaaa75a2b77acf07933.png (515.71 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1174994999369277451/e65f83f024590d96259d4edacb1cb371.png?ex=6a5de15e&is=6a5c8fde&hm=d28d109fea9dd3d4cb0681d4406c5c64023a4a2ec515bdc657d4e2b2ba88a03d&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1174994999369277451/e65f83f024590d96259d4edacb1cb371.png?ex=6a5de15e&is=6a5c8fde&hm=d28d109fea9dd3d4cb0681d4406c5c64023a4a2ec515bdc657d4e2b2ba88a03d&" alt="Image attachment" title="Image: e65f83f024590d96259d4edacb1cb371.png (439.97 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181188747077894215" class="chatlog__message-container" data-message-id="1181188747077894215">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="04.12.2023, 13:02"><a href="#chatlog__message-container-1181188747077894215">04.12.2023, 13:02</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve"><span class="chatlog__markdown-mention">@kirieshka2228</span> я тебе аву нашел</span></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181188746671042591/ac007c51eea4b4bc24500d579b7a8428.jpg?ex=6a5e003e&is=6a5caebe&hm=b785a3b676dbeef44aa1d8704eba8fb330ca9fe5aa2c7c96049a516f7c5c140d&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181188746671042591/ac007c51eea4b4bc24500d579b7a8428.jpg?ex=6a5e003e&is=6a5caebe&hm=b785a3b676dbeef44aa1d8704eba8fb330ca9fe5aa2c7c96049a516f7c5c140d&" alt="Image attachment" title="Image: ac007c51eea4b4bc24500d579b7a8428.jpg (43.21 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181188746905915443/bbeef6f20c4360c1a6bd31bbd8852190.jpg?ex=6a5e003e&is=6a5caebe&hm=4fc3fc420fd316f461a4243bb364c145b82da7305f0a801b4602dca155573d4f&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181188746905915443/bbeef6f20c4360c1a6bd31bbd8852190.jpg?ex=6a5e003e&is=6a5caebe&hm=4fc3fc420fd316f461a4243bb364c145b82da7305f0a801b4602dca155573d4f&" alt="Image attachment" title="Image: bbeef6f20c4360c1a6bd31bbd8852190.jpg (26.98 KB)" loading="lazy"></a></div><div class="chatlog__reactions"><div class="chatlog__reaction" title="__"><img class="chatlog__emoji chatlog__emoji--small" src="https://cdn.discordapp.com/emojis/1176158364158402570.png" alt="__" loading="lazy"><span class="chatlog__reaction-count">1</span></div><div class="chatlog__reaction" title="__"><img class="chatlog__emoji chatlog__emoji--small" src="https://cdn.discordapp.com/emojis/1176158712642146425.png" alt="__" loading="lazy"><span class="chatlog__reaction-count">1</span></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181191969217708105" class="chatlog__message-container" data-message-id="1181191969217708105">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/895008505721938031/8433fefe9c4a9e6f3fdd874cf21553fe.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="kirieshka2228">дядя пригожин</span><span class="chatlog__timestamp" title="04.12.2023, 13:15"><a href="#chatlog__message-container-1181191969217708105">04.12.2023, 13:15</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">оооооооооооооооо</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181195843274014740" class="chatlog__message-container" data-message-id="1181195843274014740">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1172842728204279818')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="04.12.2023, 13:30"><a href="#chatlog__message-container-1181195843274014740">04.12.2023, 13:30</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">это лучше</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181195971925909658" class="chatlog__message-container" data-message-id="1181195971925909658">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="04.12.2023, 13:31"><a href="#chatlog__message-container-1181195971925909658">04.12.2023, 13:31</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Ну ладно да <img class="chatlog__emoji" alt="9649nekocatuwu" title="9649nekocatuwu" src="https://cdn.discordapp.com/emojis/1175904124865364088.png" style="width: 1.375em; height: 1.375em; vertical-align: bottom;"></span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181196318354440232" class="chatlog__message-container" data-message-id="1181196318354440232">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="enigma">enigma</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181188747077894215')">&lt;@895008505721938031&gt; я тебе аву нашел</span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="04.12.2023, 13:32"><a href="#chatlog__message-container-1181196318354440232">04.12.2023, 13:32</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">курение убивает</span></div></div></div></div><div id="chatlog__message-container-1181196342899519538" class="chatlog__message-container" data-message-id="1181196342899519538">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="04.12.2023, 13:32">1:32 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">а вот зачем ты ему такие авы</span></div></div></div></div><div id="chatlog__message-container-1181196356841386034" class="chatlog__message-container" data-message-id="1181196356841386034">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="04.12.2023, 13:32">1:32 PM</div></div><div class="chatlog__message-primary"><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">я понял понял )</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181664156332609596" class="chatlog__message-container" data-message-id="1181664156332609596">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="05.12.2023, 20:31"><a href="#chatlog__message-container-1181664156332609596">05.12.2023, 20:31</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181664156131270716/image.png?ex=6a5e6981&is=6a5d1801&hm=80f5bb33fe79da9284dcb7ebd54e040308ae5b8f46d95af73a027cc996f83f31&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181664156131270716/image.png?ex=6a5e6981&is=6a5d1801&hm=80f5bb33fe79da9284dcb7ebd54e040308ae5b8f46d95af73a027cc996f83f31&" alt="Image attachment" title="Image: image.png (43.55 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181694241605423227" class="chatlog__message-container" data-message-id="1181694241605423227">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="05.12.2023, 22:31"><a href="#chatlog__message-container-1181694241605423227">05.12.2023, 22:31</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694239575396352/87ce3c77bd5efa285f9328c29081929a.png?ex=6a5ddcc5&is=6a5c8b45&hm=e49eec53cfdbd4353607cf59e6f585d554678c2e093f1bd6928792cd8c2c239b&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694239575396352/87ce3c77bd5efa285f9328c29081929a.png?ex=6a5ddcc5&is=6a5c8b45&hm=e49eec53cfdbd4353607cf59e6f585d554678c2e093f1bd6928792cd8c2c239b&" alt="Image attachment" title="Image: 87ce3c77bd5efa285f9328c29081929a.png (84.37 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694239822856323/e00c7b9e7625dd3649d1dc78e96e69a1.png?ex=6a5ddcc5&is=6a5c8b45&hm=73ed9c0983dc711f3b3779822528f2006ecf181237ac7f7116a781025ffbfec5&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694239822856323/e00c7b9e7625dd3649d1dc78e96e69a1.png?ex=6a5ddcc5&is=6a5c8b45&hm=73ed9c0983dc711f3b3779822528f2006ecf181237ac7f7116a781025ffbfec5&" alt="Image attachment" title="Image: e00c7b9e7625dd3649d1dc78e96e69a1.png (104.06 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240066113546/d60f17ba8b97205935b5646c31236493.png?ex=6a5ddcc5&is=6a5c8b45&hm=50ea249f25ef94e594b1b58d09ccb1340ec47e06dfb4040cdbfaf0dd927d35af&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240066113546/d60f17ba8b97205935b5646c31236493.png?ex=6a5ddcc5&is=6a5c8b45&hm=50ea249f25ef94e594b1b58d09ccb1340ec47e06dfb4040cdbfaf0dd927d35af&" alt="Image attachment" title="Image: d60f17ba8b97205935b5646c31236493.png (55.24 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240342953994/86e5cc1cf47fd4d8f2326f02a0b9f0e3.png?ex=6a5ddcc5&is=6a5c8b45&hm=8b6b6c7b04b35fab560c7dd71bd6a2f938e766b70a80261876a12b37f75666cb&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240342953994/86e5cc1cf47fd4d8f2326f02a0b9f0e3.png?ex=6a5ddcc5&is=6a5c8b45&hm=8b6b6c7b04b35fab560c7dd71bd6a2f938e766b70a80261876a12b37f75666cb&" alt="Image attachment" title="Image: 86e5cc1cf47fd4d8f2326f02a0b9f0e3.png (73.30 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240561053716/e165d3521eb61bd940ad2da32f6d0f80.png?ex=6a5ddcc5&is=6a5c8b45&hm=ce02650e0279b31b25864814fee3d11242c0560449827d44cb51f8a6ebcc8faf&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240561053716/e165d3521eb61bd940ad2da32f6d0f80.png?ex=6a5ddcc5&is=6a5c8b45&hm=ce02650e0279b31b25864814fee3d11242c0560449827d44cb51f8a6ebcc8faf&" alt="Image attachment" title="Image: e165d3521eb61bd940ad2da32f6d0f80.png (107.23 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240892391475/9f16e62fa2030cdd2027eae50a95061e.png?ex=6a5ddcc5&is=6a5c8b45&hm=b67fd6b244188b03c9f174c39d462ced26472ee266241b1fc491e5bc58d51962&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694240892391475/9f16e62fa2030cdd2027eae50a95061e.png?ex=6a5ddcc5&is=6a5c8b45&hm=b67fd6b244188b03c9f174c39d462ced26472ee266241b1fc491e5bc58d51962&" alt="Image attachment" title="Image: 9f16e62fa2030cdd2027eae50a95061e.png (382.33 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694241269895209/b6c7dc0d4503ab33b4448d1caacbcb75.png?ex=6a5ddcc5&is=6a5c8b45&hm=76a93af869be28b603d0641886e4524cde7ebec3885d42ea0c8ea6805610a6f1&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694241269895209/b6c7dc0d4503ab33b4448d1caacbcb75.png?ex=6a5ddcc5&is=6a5c8b45&hm=76a93af869be28b603d0641886e4524cde7ebec3885d42ea0c8ea6805610a6f1&" alt="Image attachment" title="Image: b6c7dc0d4503ab33b4448d1caacbcb75.png (113.35 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694241513160795/21b984cf72b259120ba5eba0a6f285b5.png?ex=6a5ddcc5&is=6a5c8b45&hm=98be89e910c227a1fc5845efea8c0ec54ecc3bc60cd2b602bef92c5d4678b114&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694241513160795/21b984cf72b259120ba5eba0a6f285b5.png?ex=6a5ddcc5&is=6a5c8b45&hm=98be89e910c227a1fc5845efea8c0ec54ecc3bc60cd2b602bef92c5d4678b114&" alt="Image attachment" title="Image: 21b984cf72b259120ba5eba0a6f285b5.png (201.28 KB)" loading="lazy"></a></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181694241785794660/acd4cfcf8a265e5f1f7231e8b5f33e58.png?ex=6a5ddcc6&is=6a5c8b46&hm=5d6970626ab6efbf4d88a180ea9bdddb96e6ab7a0f8b023f89b11506e14f58a3&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181694241785794660/acd4cfcf8a265e5f1f7231e8b5f33e58.png?ex=6a5ddcc6&is=6a5c8b46&hm=5d6970626ab6efbf4d88a180ea9bdddb96e6ab7a0f8b023f89b11506e14f58a3&" alt="Image attachment" title="Image: acd4cfcf8a265e5f1f7231e8b5f33e58.png (326.48 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181845176554110986" class="chatlog__message-container" data-message-id="1181845176554110986">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="enigma">enigma</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181694241605423227')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 08:30"><a href="#chatlog__message-container-1181845176554110986">06.12.2023, 08:30</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181845176365371402/1be7c42b8d9b560f44fc66b859504bfb.png?ex=6a5e6957&is=6a5d17d7&hm=bd8af1e6f5ddf4754e6851178adbbf5dfc1361bf1fb08513a2a61cedff4fece3&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181845176365371402/1be7c42b8d9b560f44fc66b859504bfb.png?ex=6a5e6957&is=6a5d17d7&hm=bd8af1e6f5ddf4754e6851178adbbf5dfc1361bf1fb08513a2a61cedff4fece3&" alt="Image attachment" title="Image: 1be7c42b8d9b560f44fc66b859504bfb.png (398.25 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181846205270065172" class="chatlog__message-container" data-message-id="1181846205270065172">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="enigma">enigma</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181694241605423227')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 08:34"><a href="#chatlog__message-container-1181846205270065172">06.12.2023, 08:34</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">я одну из этих аватарок могу себе поставить?</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853001099518042" class="chatlog__message-container" data-message-id="1181853001099518042">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="enigma">enigma</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181664156332609596')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="06.12.2023, 09:01"><a href="#chatlog__message-container-1181853001099518042">06.12.2023, 09:01</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Вот эту ставь</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853170788483082" class="chatlog__message-container" data-message-id="1181853170788483082">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 09:02"><a href="#chatlog__message-container-1181853170788483082">06.12.2023, 09:02</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">нит</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853318016938044" class="chatlog__message-container" data-message-id="1181853318016938044">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181853170788483082')">нит</span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="06.12.2023, 09:03"><a href="#chatlog__message-container-1181853318016938044">06.12.2023, 09:03</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Да</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853375495680010" class="chatlog__message-container" data-message-id="1181853375495680010">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 09:03"><a href="#chatlog__message-container-1181853375495680010">06.12.2023, 09:03</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1181853375143346196/5b65617f5a3b41a42fa256c4cd8ca137.png?ex=6a5dc83a&is=6a5c76ba&hm=01a2341e157cd8ac9a43145ae03b3a8bfe6bc43cc3251a288bacf9b75c593730&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1181853375143346196/5b65617f5a3b41a42fa256c4cd8ca137.png?ex=6a5dc83a&is=6a5c76ba&hm=01a2341e157cd8ac9a43145ae03b3a8bfe6bc43cc3251a288bacf9b75c593730&" alt="Image attachment" title="Image: 5b65617f5a3b41a42fa256c4cd8ca137.png (1.10 MB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853479866732615" class="chatlog__message-container" data-message-id="1181853479866732615">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181853375495680010')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="06.12.2023, 09:03"><a href="#chatlog__message-container-1181853479866732615">06.12.2023, 09:03</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Ебать там текста</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853614692642836" class="chatlog__message-container" data-message-id="1181853614692642836">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 09:04"><a href="#chatlog__message-container-1181853614692642836">06.12.2023, 09:04</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">догма шарит</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853655234789437" class="chatlog__message-container" data-message-id="1181853655234789437">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181853614692642836')">догма шарит</span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="06.12.2023, 09:04"><a href="#chatlog__message-container-1181853655234789437">06.12.2023, 09:04</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Догма?</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853762416025640" class="chatlog__message-container" data-message-id="1181853762416025640">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 09:04"><a href="#chatlog__message-container-1181853762416025640">06.12.2023, 09:04</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">https://tenor.com/view/dogma-tboi-dogma-the-binding-of-isaac-dogma-vs-tboi-dogma-vs-gif-2814882438936263567</span></div><div class="chatlog__embed"><div class="chatlog__embed-color-pill chatlog__embed-color-pill--default"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"></div><div class="chatlog__embed-thumbnail-container"><a class="chatlog__embed-thumbnail-link" href="https://media.tenor.com/JxB4qhFH-48AAAAe/dogma-tboi-dogma.png"><img class="chatlog__embed-thumbnail" src="https://media.tenor.com/JxB4qhFH-48AAAAe/dogma-tboi-dogma.png" alt="Thumbnail" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181853887225942036" class="chatlog__message-container" data-message-id="1181853887225942036">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181853375495680010')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="06.12.2023, 09:05"><a href="#chatlog__message-container-1181853887225942036">06.12.2023, 09:05</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Шумный пацик</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181854140519948308" class="chatlog__message-container" data-message-id="1181854140519948308">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181846205270065172')">я одну из этих аватарок могу себе поставить?</span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 09:06"><a href="#chatlog__message-container-1181854140519948308">06.12.2023, 09:06</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">.</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181854250943393862" class="chatlog__message-container" data-message-id="1181854250943393862">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="06.12.2023, 09:06"><a href="#chatlog__message-container-1181854250943393862">06.12.2023, 09:06</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Конечно <img class="chatlog__emoji" alt="4950nekocatokay" title="4950nekocatokay" src="https://cdn.discordapp.com/emojis/1175904189197594645.png" style="width: 1.375em; height: 1.375em; vertical-align: bottom;"></span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181854291137417296" class="chatlog__message-container" data-message-id="1181854291137417296">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="enigma">enigma</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181664156332609596')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="06.12.2023, 09:07"><a href="#chatlog__message-container-1181854291137417296">06.12.2023, 09:07</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Ставь это</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181854346774843412" class="chatlog__message-container" data-message-id="1181854346774843412">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="enigma">enigma</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1181188747077894215')">&lt;@895008505721938031&gt; я тебе аву нашел</span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="06.12.2023, 09:07"><a href="#chatlog__message-container-1181854346774843412">06.12.2023, 09:07</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Или накрайняк что то из этих</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181854603441082368" class="chatlog__message-container" data-message-id="1181854603441082368">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 09:08"><a href="#chatlog__message-container-1181854603441082368">06.12.2023, 09:08</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">хехе</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181854721141637120" class="chatlog__message-container" data-message-id="1181854721141637120">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="06.12.2023, 09:08"><a href="#chatlog__message-container-1181854721141637120">06.12.2023, 09:08</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve"><img class="chatlog__emoji" alt="WAWAWAAAA" title="WAWAWAAAA" src="https://cdn.discordapp.com/emojis/664460117713879060.gif" style="width: 1.375em; height: 1.375em; vertical-align: bottom;"></span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1181854863903166565" class="chatlog__message-container" data-message-id="1181854863903166565">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="06.12.2023, 09:09"><a href="#chatlog__message-container-1181854863903166565">06.12.2023, 09:09</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">https://tenor.com/view/proto-gen-protogen-spin-music-notes-minecraft-gif-9795063632773180726</span></div><div class="chatlog__embed"><div class="chatlog__embed-color-pill chatlog__embed-color-pill--default"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"></div><div class="chatlog__embed-thumbnail-container"><a class="chatlog__embed-thumbnail-link" href="https://media.tenor.com/h-8Oej_K7TYAAAAe/proto-gen-protogen.png"><img class="chatlog__embed-thumbnail" src="https://media.tenor.com/h-8Oej_K7TYAAAAe/proto-gen-protogen.png" alt="Thumbnail" loading="lazy"></a></div></div></div></div></div></div></div><div id="chatlog__message-container-1181856149222477855" class="chatlog__message-container" data-message-id="1181856149222477855">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__short-timestamp" title="06.12.2023, 09:14">9:14 AM</div></div><div class="chatlog__message-primary"><div class="chatlog__sticker" title="Что это за штука?"><img class="chatlog__sticker--media" src="https://media.discordapp.net/stickers/1180613594988150804.png" alt="Sticker" /></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1183426770976915457" class="chatlog__message-container" data-message-id="1183426770976915457">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="10.12.2023, 17:15"><a href="#chatlog__message-container-1183426770976915457">10.12.2023, 17:15</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1183426770783961108/image.png?ex=6a5e3b91&is=6a5cea11&hm=0f5282ea2be50b070de0073de90039a6dbaf75c86325ee66de10a74830cff5f8&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1183426770783961108/image.png?ex=6a5e3b91&is=6a5cea11&hm=0f5282ea2be50b070de0073de90039a6dbaf75c86325ee66de10a74830cff5f8&" alt="Image attachment" title="Image: image.png (17.65 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1217856484570959902" class="chatlog__message-container" data-message-id="1217856484570959902">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="14.03.2024, 17:26"><a href="#chatlog__message-container-1217856484570959902">14.03.2024, 17:26</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Аналогично</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1263925597827240039" class="chatlog__message-container" data-message-id="1263925597827240039">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="19.07.2024, 21:29"><a href="#chatlog__message-container-1263925597827240039">19.07.2024, 21:29</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1263925597692756108/ea398e44090d430b1b066ccec7bbd1fd.jpg?ex=6a5e68f1&is=6a5d1771&hm=47090f341e32ea314d5b0effe0bd5843019a22ecb72d8cb2efb77030967e4a36&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1263925597692756108/ea398e44090d430b1b066ccec7bbd1fd.jpg?ex=6a5e68f1&is=6a5d1771&hm=47090f341e32ea314d5b0effe0bd5843019a22ecb72d8cb2efb77030967e4a36&" alt="Image attachment" title="Image: ea398e44090d430b1b066ccec7bbd1fd.jpg (41.33 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1269028449234976900" class="chatlog__message-container" data-message-id="1269028449234976900">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1242736993268404235/6682d73a0a1563610b5a8c28e738ff9d.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="tesak638">ДилдоБой</span><span class="chatlog__timestamp" title="02.08.2024, 23:25"><a href="#chatlog__message-container-1269028449234976900">02.08.2024, 23:25</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve"><span class="chatlog__markdown-mention">@dima_ho2</span></span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1269028922633359421" class="chatlog__message-container" data-message-id="1269028922633359421">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1242736993268404235/6682d73a0a1563610b5a8c28e738ff9d.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="ДилдоБой">ДилдоБой</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1269028449234976900')">&lt;@1163896149963440168&gt;</span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="02.08.2024, 23:27"><a href="#chatlog__message-container-1269028922633359421">02.08.2024, 23:27</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">что</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1269202204158328892" class="chatlog__message-container" data-message-id="1269202204158328892">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1242736993268404235/6682d73a0a1563610b5a8c28e738ff9d.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="tesak638">ДилдоБой</span><span class="chatlog__timestamp" title="03.08.2024, 10:56"><a href="#chatlog__message-container-1269202204158328892">03.08.2024, 10:56</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Хз</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1272624187852324995" class="chatlog__message-container" data-message-id="1272624187852324995">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/895008505721938031/8433fefe9c4a9e6f3fdd874cf21553fe.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="kirieshka2228">дядя пригожин</span><span class="chatlog__timestamp" title="12.08.2024, 21:34"><a href="#chatlog__message-container-1272624187852324995">12.08.2024, 21:34</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1272624187625967676/OIF.jpg?ex=6a5e6a22&is=6a5d18a2&hm=67549b7ad65047e595f950e87bab0cb6e557e1e22b661c5a0c0cbb2415d0ce66&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1272624187625967676/OIF.jpg?ex=6a5e6a22&is=6a5d18a2&hm=67549b7ad65047e595f950e87bab0cb6e557e1e22b661c5a0c0cbb2415d0ce66&" alt="Image attachment" title="Image: OIF.jpg (38.38 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1273897581214433382" class="chatlog__message-container" data-message-id="1273897581214433382">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dji_gitvara">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</span><span class="chatlog__timestamp" title="16.08.2024, 09:54"><a href="#chatlog__message-container-1273897581214433382">16.08.2024, 09:54</a></span>
+          </div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1273897581243535380/Screenshot_2.png?ex=6a5dc613&is=6a5c7493&hm=6a179408a06b4823a33844ef0609d86848740a121cbf14e99414d3cb2bf1a6c3&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1273897581243535380/Screenshot_2.png?ex=6a5dc613&is=6a5c7493&hm=6a179408a06b4823a33844ef0609d86848740a121cbf14e99414d3cb2bf1a6c3&" alt="Image attachment" title="Image: Screenshot_2.png (708.08 KB)" loading="lazy"></a></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1273897675649056930" class="chatlog__message-container" data-message-id="1273897675649056930">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/embed/avatars/3.png" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1273897581214433382')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx87">DC10</span><span class="chatlog__timestamp" title="16.08.2024, 09:54"><a href="#chatlog__message-container-1273897675649056930">16.08.2024, 09:54</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">https://cdn.discordapp.com/emojis/956947140096188466.png?size=48&amp;quality=lossless</span></div><div class="chatlog__embed"><div class="chatlog__embed-color-pill chatlog__embed-color-pill--default"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"></div><div class="chatlog__embed-thumbnail-container"><a class="chatlog__embed-thumbnail-link" href="https://cdn.discordapp.com/emojis/956947140096188466.png?size=48&amp;quality=lossless"><img class="chatlog__embed-thumbnail" src="https://cdn.discordapp.com/emojis/956947140096188466.png?size=48&amp;quality=lossless" alt="Thumbnail" loading="lazy"></a></div></div></div></div><div class="chatlog__reactions"><div class="chatlog__reaction" title="👍"><span style="margin: 0 0.1rem;">👍</span><span class="chatlog__reaction-count">3</span></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1273919222224912434" class="chatlog__message-container" data-message-id="1273919222224912434">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/910445443933175819/c9301ae5d24c3fe55f9bb5ba1a729287.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1273897581214433382')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="enigmatic.a_huli_net">enigma</span><span class="chatlog__timestamp" title="16.08.2024, 11:20"><a href="#chatlog__message-container-1273919222224912434">16.08.2024, 11:20</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve"><img class="chatlog__emoji" alt="TDreallybig" title="TDreallybig" src="https://cdn.discordapp.com/emojis/1219443285316341830.png" style="width: 1.375em; height: 1.375em; vertical-align: bottom;"></span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1277031374603157535" class="chatlog__message-container" data-message-id="1277031374603157535">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1089493753812750386/38613a6fd22e2aa3eb0d4827744d4d51.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="ty4encia">Ty4a</span><span class="chatlog__timestamp" title="25.08.2024, 01:26"><a href="#chatlog__message-container-1277031374603157535">25.08.2024, 01:26</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">!avatar Ty4a</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1277031375173582909" class="chatlog__message-container" data-message-id="1277031375173582909">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="25.08.2024, 01:26"><a href="#chatlog__message-container-1277031375173582909">25.08.2024, 01:26</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>[KWR] Ty4a</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/1089493753812750386/17893403804ca8043a7cd478b5ffb90e.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/1089493753812750386/17893403804ca8043a7cd478b5ffb90e.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1284860565101219955" class="chatlog__message-container" data-message-id="1284860565101219955">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="15.09.2024, 15:57"><a href="#chatlog__message-container-1284860565101219955">15.09.2024, 15:57</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>enigma(ФУУРРРРРИ)</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/910445443933175819/4762ea6766e6a8c51e2a96d50f74b109.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/910445443933175819/4762ea6766e6a8c51e2a96d50f74b109.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1287752481538969684" class="chatlog__message-container" data-message-id="1287752481538969684">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="23.09.2024, 15:28"><a href="#chatlog__message-container-1287752481538969684">23.09.2024, 15:28</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>Просто Дима (Хииифник&gt;3)</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/1163896149963440168/cd9d5680d4000dbadb9cbfbbc33a56f0.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/1163896149963440168/cd9d5680d4000dbadb9cbfbbc33a56f0.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1287752722287951892" class="chatlog__message-container" data-message-id="1287752722287951892">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="23.09.2024, 15:29"><a href="#chatlog__message-container-1287752722287951892">23.09.2024, 15:29</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>enigma(ФУУРРРРРИ)</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/910445443933175819/a4ab1a9941f65aaf492a15db732e5329.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/910445443933175819/a4ab1a9941f65aaf492a15db732e5329.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1287752901938384927" class="chatlog__message-container" data-message-id="1287752901938384927">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="%s1🤍">%s1🤍</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="23.09.2024, 15:30"><a href="#chatlog__message-container-1287752901938384927">23.09.2024, 15:30</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>Егор</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/992712335208763404/ce806b8877d8ea510cedcbc639e5203b.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/992712335208763404/ce806b8877d8ea510cedcbc639e5203b.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1287753072000503881" class="chatlog__message-container" data-message-id="1287753072000503881">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/embed/avatars/3.png" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="JuniperBot">JuniperBot</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1287752901938384927')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx87">DC10</span><span class="chatlog__timestamp" title="23.09.2024, 15:30"><a href="#chatlog__message-container-1287753072000503881">23.09.2024, 15:30</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Нуя</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301942499882958929" class="chatlog__message-container" data-message-id="1301942499882958929">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="01.11.2024, 18:14"><a href="#chatlog__message-container-1301942499882958929">01.11.2024, 18:14</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">тут не писал некто почти 2 месецов</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301947907187933277" class="chatlog__message-container" data-message-id="1301947907187933277">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="01.11.2024, 18:36"><a href="#chatlog__message-container-1301947907187933277">01.11.2024, 18:36</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>Генерал  Херсон Урбан Йосифович</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/guilds/1168149411717714031/users/910508091399868446/avatars/a_3969e2e33e945aea0d88165ed8a2c0ff.gif?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/guilds/1168149411717714031/users/910508091399868446/avatars/a_3969e2e33e945aea0d88165ed8a2c0ff.gif?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301947960929681502" class="chatlog__message-container" data-message-id="1301947960929681502">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="01.11.2024, 18:36"><a href="#chatlog__message-container-1301947960929681502">01.11.2024, 18:36</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>🅳🅸🅼🅴🅽🅲🅸🅰 (Хииифник&gt;3)</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/1163896149963440168/898e7fa6c342a6a1cc5f7310011d48ed.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/1163896149963440168/898e7fa6c342a6a1cc5f7310011d48ed.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301947983784575090" class="chatlog__message-container" data-message-id="1301947983784575090">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="01.11.2024, 18:36"><a href="#chatlog__message-container-1301947983784575090">01.11.2024, 18:36</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>Егор ()</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/992712335208763404/4fc98bf9de18c54988ba14b16655c246.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/992712335208763404/4fc98bf9de18c54988ba14b16655c246.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301948003547877428" class="chatlog__message-container" data-message-id="1301948003547877428">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="01.11.2024, 18:36"><a href="#chatlog__message-container-1301948003547877428">01.11.2024, 18:36</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>Ty4a (чайный пакетик)</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/1089493753812750386/dccc4bdd0c3b4aae622f1e259ae2b49c.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/1089493753812750386/dccc4bdd0c3b4aae622f1e259ae2b49c.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301948026394378420" class="chatlog__message-container" data-message-id="1301948026394378420">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="01.11.2024, 18:36"><a href="#chatlog__message-container-1301948026394378420">01.11.2024, 18:36</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>enigma(ФУУРРРРРИ)</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/910445443933175819/3322f9124650dcf123d0d72f772c7e84.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/910445443933175819/3322f9124650dcf123d0d72f772c7e84.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301948046061342720" class="chatlog__message-container" data-message-id="1301948046061342720">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/910508091399868446/e219f35d57c80ca350a62fd45af19fed.png?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪">𝓓𝓳𝓲 𝓖𝓲𝓽𝓿𝓪𝓻𝓪</div>
+              <div class="chatlog__reply-content">used /avatar</div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="JuniperBot#6999">JuniperBot</span><span class="chatlog__author-tag">BOT</span><span class="chatlog__timestamp" title="01.11.2024, 18:36"><a href="#chatlog__message-container-1301948046061342720">01.11.2024, 18:36</a></span>
+          </div><div class="chatlog__embed"><div class="chatlog__embed-color-pill" style="background-color: rgba(255, 0, 0, 1)"></div><div class="chatlog__embed-content-container"><div class="chatlog__embed-content"><div class="chatlog__embed-text"><div class="chatlog__embed-title"><div class="chatlog__markdown chatlog__markdown-preserve">Аватар <strong>Хатико (Пригожин)</strong></div></div></div></div><div class="chatlog__embed-images chatlog__embed-images--single"><div class="chatlog__embed-image-container"><a class="chatlog__embed-image-link" href="https://cdn.discordapp.com/avatars/895008505721938031/6740aa67d5c9ccaf4bc46baf9fc1b24b.png?size=512"><img class="chatlog__embed-image" src="https://cdn.discordapp.com/avatars/895008505721938031/6740aa67d5c9ccaf4bc46baf9fc1b24b.png?size=512" alt="Image" loading="lazy"></a></div></div></div></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1301948277737918546" class="chatlog__message-container" data-message-id="1301948277737918546">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><div class="chatlog__reply-symbol"></div><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__reply"><img class="chatlog__reply-avatar" src="https://cdn.discordapp.com/avatars/310848622642069504/a_8d8a8fc15ddbb3f63d9e4c2451be0798.gif?size=512" alt="Avatar" loading="lazy">
+              <div class="chatlog__reply-author" title="JuniperBot">JuniperBot</div>
+              <div class="chatlog__reply-content">
+                  <span class="chatlog__reply-link" onclick="scrollToMessage(event, '1301948046061342720')"><em>Click to see attachment</em></span>
+              </div></div><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="01.11.2024, 18:37"><a href="#chatlog__message-container-1301948277737918546">01.11.2024, 18:37</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">Ебать у пригожина сисяндрі</span></div></div></div></div></div>
+<div class="chatlog__message-group">
+<div id="chatlog__message-container-1428282456397713539" class="chatlog__message-container" data-message-id="1428282456397713539">
+        <div class="chatlog__message"><div class="chatlog__message-aside"><img class="chatlog__avatar" src="https://cdn.discordapp.com/avatars/1163896149963440168/4e91c885982faf81a56d09271b1d54a0.png?size=512" alt="Avatar" loading="lazy"></div><div class="chatlog__message-primary"><div class="chatlog__header">
+              <span class="chatlog__author" title="dima_ho2">%s1🤍</span><span class="chatlog__timestamp" title="16.10.2025, 10:24"><a href="#chatlog__message-container-1428282456397713539">16.10.2025, 10:24</a></span>
+          </div><div class="chatlog__content chatlog__markdown"><span class="chatlog__markdown-preserve">милк чан</span></div><div class="chatlog__attachment"><a href="https://cdn.discordapp.com/attachments/1172643895977443438/1428282455919558747/image.png?ex=6a5dcd31&is=6a5c7bb1&hm=9c388c386a388c211c520725ebdc3c4760beb82123c9bc2461d4f4fa3b81fbd8&"><img class="chatlog__attachment-media" src="https://cdn.discordapp.com/attachments/1172643895977443438/1428282455919558747/image.png?ex=6a5dcd31&is=6a5c7bb1&hm=9c388c386a388c211c520725ebdc3c4760beb82123c9bc2461d4f4fa3b81fbd8&" alt="Image attachment" title="Image: image.png (564.18 KB)" loading="lazy"></a></div></div></div></div></div>
+</div>
+<div class="postamble">
+    <div class="postamble__entry">Exported 65 message(s)</div>
+    <div class="postamble__entry">Timezone: UTC+3</div>
+</div>
+</body></html>
