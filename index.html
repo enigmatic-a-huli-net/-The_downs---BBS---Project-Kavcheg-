@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The_downs — BBS</title>
+<style>
+  :root{
+    --bg-guilds: #1e1f22;
+    --bg-channels: #2b2d31;
+    --bg-hover: #35373c;
+    --bg-active: #3f4248;
+    --bg-content: #313338;
+    --text-muted: #949ba4;
+    --text-normal: #dbdee1;
+    --text-bright: #f2f3f5;
+    --accent: #5865f2;
+    --divider: #1e1f22;
+    --scroll-thumb: #1a1b1e;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0; height:100%;
+    font-family: "gg sans","Noto Sans",Whitney,Helvetica Neue,Helvetica,Arial,sans-serif;
+    background: var(--bg-content);
+    color: var(--text-normal);
+    overflow:hidden;
+  }
+  .app{
+    display:flex;
+    height:100vh;
+    width:100vw;
+  }
+
+  /* ---- Channel sidebar ---- */
+  .sidebar{
+    width: 244px;
+    min-width: 244px;
+    background: var(--bg-channels);
+    display:flex;
+    flex-direction:column;
+    height:100%;
+  }
+  .server-header{
+    height:48px;
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+    font-weight:600;
+    font-size:15px;
+    color: var(--text-bright);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.24), 0 1.5px 0 rgba(0,0,0,0.06), 0 2px 0 rgba(0,0,0,0.04);
+    cursor:default;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .channel-scroll{
+    flex:1;
+    overflow-y:auto;
+    padding:12px 8px 12px 8px;
+  }
+  .channel-scroll::-webkit-scrollbar{ width:8px; }
+  .channel-scroll::-webkit-scrollbar-thumb{ background: var(--scroll-thumb); border-radius:4px; }
+  .channel-scroll::-webkit-scrollbar-track{ background: transparent; }
+
+  .category-label{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.02em;
+    color: var(--text-muted);
+    text-transform:uppercase;
+    padding:16px 8px 4px 8px;
+    cursor:default;
+  }
+  .category-label:first-child{ padding-top:4px; }
+
+  .channel-btn{
+    all:unset;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    width:100%;
+    padding:6px 8px;
+    margin:1px 0;
+    border-radius:4px;
+    color: var(--text-muted);
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+  .channel-btn .icon{
+    font-size:16px;
+    width:20px;
+    min-width:20px;
+    text-align:center;
+    flex-shrink:0;
+    font-style:normal;
+  }
+  .channel-btn .label{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .channel-btn:hover{
+    background: var(--bg-hover);
+    color: var(--text-bright);
+  }
+  .channel-btn.active{
+    background: var(--bg-active);
+    color: var(--text-bright);
+  }
+
+  .sidebar-footer{
+    height:52px;
+    min-height:52px;
+    background: #232428;
+    display:flex;
+    align-items:center;
+    padding:0 8px;
+    gap:8px;
+  }
+  .user-avatar{
+    width:32px; height:32px;
+    border-radius:50%;
+    background: linear-gradient(135deg,#5865f2,#8b5cf6);
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:700; color:#fff;
+    flex-shrink:0;
+  }
+  .user-meta{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+    overflow:hidden;
+  }
+  .user-name{ font-size:14px; font-weight:600; color: var(--text-bright); overflow:hidden; text-overflow:ellipsis; }
+  .user-status{ font-size:12px; color: var(--text-muted); }
+
+  /* ---- Main content area ---- */
+  .main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-width:0;
+  }
+  .topbar{
+    height:48px;
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 16px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.24), 0 1.5px 0 rgba(0,0,0,0.06), 0 2px 0 rgba(0,0,0,0.04);
+    color: var(--text-bright);
+    font-weight:600;
+    font-size:15px;
+  }
+  .topbar .icon{ font-size:16px; color: var(--text-muted); }
+
+  .content-area{
+    flex:1;
+    position:relative;
+    background: var(--bg-content);
+  }
+  .content-area iframe{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    border:none;
+    background:#313338;
+    display:none;
+  }
+  .content-area iframe.active{ display:block; }
+
+  .empty-state{
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color: var(--text-muted);
+    gap:8px;
+    text-align:center;
+    padding:24px;
+  }
+  .empty-state .big{
+    font-size:56px;
+    line-height:1;
+  }
+  .empty-state .title{
+    font-size:20px;
+    color: var(--text-bright);
+    font-weight:600;
+  }
+  .empty-state .sub{
+    font-size:14px;
+    max-width:360px;
+  }
+
+  .loading-bar{
+    position:absolute;
+    top:0; left:0;
+    height:2px;
+    width:0%;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    z-index:2;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar with channel buttons -->
+  <div class="sidebar">
+    <div class="server-header">The_downs — BBS</div>
+    <div class="channel-scroll" id="channelList"></div>
+    <div class="sidebar-footer">
+      <div class="user-avatar">TD</div>
+      <div class="user-meta">
+        <div class="user-name">Архив сервера</div>
+        <div class="user-status">30 каналов</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="topbar" id="topbar">
+      <span class="icon" id="topbarIcon">👋</span>
+      <span id="topbarLabel">Выбери канал слева</span>
+    </div>
+    <div class="content-area" id="contentArea">
+      <div class="loading-bar" id="loadingBar"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="big">💬</div>
+        <div class="title">Добро пожаловать</div>
+        <div class="sub">Выбери канал в списке слева, чтобы посмотреть его содержимое</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Channel data grouped by category, in the same order as on the live server.
+  // Channels that don't have an exported html file are simply omitted.
+  const CATEGORIES = [
+    {
+      name: "important",
+      channels: [
+        { file: "channels/file_09.html", icon: "🧧", label: "news" },
+        { file: "channels/file_04.html", icon: "🛠️", label: "development-news" },
+        { file: "channels/file_26.html", icon: "🔺", label: "promotion" },
+        { file: "channels/file_03.html", icon: "🚽", label: "new-people-leave-people" },
+        { file: "channels/file_08.html", icon: "🦊", label: "наши-бустера" },
+      ]
+    },
+    {
+      name: "Chats",
+      channels: [
+        { file: "channels/file_27.html", icon: "😊", label: "чатик" },
+        { file: "channels/file_00.html", icon: "😫", label: "chat✞" },
+        { file: "channels/file_28.html", icon: "😣", label: "госдума-империи" },
+        { file: "channels/file_06.html", icon: "🤣", label: "ржомба" },
+        { file: "channels/file_29.html", icon: "😥", label: "meme" },
+        { file: "channels/file_11.html", icon: "2️⃣", label: "religion" },
+        { file: "channels/file_23.html", icon: "💽", label: "chat-server" },
+        { file: "channels/file_24.html", icon: "📰", label: "великие-цитаты-великих-людей" },
+        { file: "channels/file_15.html", icon: "#", label: "новости-о-военном-конфликте-с-республикой-залупа" },
+        { file: "channels/file_18.html", icon: "🌍", label: "пропаганд-ньюс" },
+        { file: "channels/file_25.html", icon: "🔞", label: "very-hot-potato" },
+        { file: "channels/file_05.html", icon: "🤡", label: "сотрудники-сервера" },
+        { file: "channels/file_10.html", icon: "🧮", label: "счёт" },
+        { file: "channels/file_20.html", icon: "🎶", label: "music" },
+        { file: "channels/file_21.html", icon: "🐱", label: "avatars" },
+        { file: "channels/file_01.html", icon: "😶", label: "text-role-play" },
+      ]
+    },
+    {
+      name: "архивариус",
+      channels: [
+        { file: "channels/file_02.html", icon: "🙂", label: "chat-для-смертных" },
+        { file: "channels/file_22.html", icon: "💬", label: "vote" },
+        { file: "channels/file_07.html", icon: "🦊", label: "so-fu**ing-cute" },
+      ]
+    },
+    {
+      name: "Voice Chanels",
+      channels: [
+        { file: "channels/file_13.html", icon: "🔊", label: "войс мурлыкательная" },
+        { file: "channels/file_17.html", icon: "🔒", label: "приват няшек" },
+        { file: "channels/file_19.html", icon: "🎤", label: "Conversation" },
+        { file: "channels/file_16.html", icon: "#", label: "няшетяльная админов" },
+        { file: "channels/file_12.html", icon: "#", label: "админка" },
+        { file: "channels/file_14.html", icon: "#", label: "летальная-компания" },
+      ]
+    },
+  ];
+
+  // Flatten while remembering which category each channel belongs to,
+  // so click handlers can address channels by a simple global index.
+  const CHANNELS = [];
+  CATEGORIES.forEach(cat => {
+    cat.channels.forEach(ch => CHANNELS.push(ch));
+  });
+
+  const channelList = document.getElementById("channelList");
+  const contentArea = document.getElementById("contentArea");
+  const emptyState = document.getElementById("emptyState");
+  const topbarLabel = document.getElementById("topbarLabel");
+  const topbarIcon = document.getElementById("topbarIcon");
+  const loadingBar = document.getElementById("loadingBar");
+
+  const iframeCache = {};
+  let activeIndex = null;
+
+  function selectChannel(idx){
+    if(activeIndex === idx) return;
+
+    // update button states
+    document.querySelectorAll(".channel-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".channel-btn")[idx].classList.add("active");
+
+    const ch = CHANNELS[idx];
+    topbarIcon.textContent = ch.icon;
+    topbarLabel.textContent = ch.label;
+    emptyState.style.display = "none";
+
+    // hide all iframes
+    Object.values(iframeCache).forEach(f => f.classList.remove("active"));
+
+    if(!iframeCache[idx]){
+      loadingBar.style.width = "40%";
+      const f = document.createElement("iframe");
+      f.src = ch.file;
+      f.addEventListener("load", () => {
+        loadingBar.style.width = "100%";
+        setTimeout(() => { loadingBar.style.width = "0%"; }, 300);
+        try {
+          const doc = f.contentDocument || f.contentWindow.document;
+          f.contentWindow.scrollTo(0, doc.body.scrollHeight);
+          // images/avatars can load a bit after "load" fires and change the
+          // page height, so nudge the scroll again a couple of times
+          setTimeout(() => f.contentWindow.scrollTo(0, doc.body.scrollHeight), 300);
+          setTimeout(() => f.contentWindow.scrollTo(0, doc.body.scrollHeight), 1000);
+        } catch (e) {
+          // ignore if content can't be accessed for some reason
+        }
+      });
+      contentArea.appendChild(f);
+      iframeCache[idx] = f;
+    } else {
+      loadingBar.style.width = "0%";
+    }
+    iframeCache[idx].classList.add("active");
+    activeIndex = idx;
+  }
+
+  // Render category headers + channel buttons, keeping a running global index
+  // that matches the flattened CHANNELS array above.
+  let globalIdx = 0;
+  CATEGORIES.forEach(cat => {
+    const label = document.createElement("div");
+    label.className = "category-label";
+    label.textContent = cat.name;
+    channelList.appendChild(label);
+
+    cat.channels.forEach(ch => {
+      const idx = globalIdx;
+      const btn = document.createElement("button");
+      btn.className = "channel-btn";
+      btn.innerHTML = `<span class="icon">${ch.icon}</span><span class="label">${ch.label}</span>`;
+      btn.addEventListener("click", () => selectChannel(idx));
+      channelList.appendChild(btn);
+      globalIdx++;
+    });
+  });
+</script>
+
+</body>
+</html>
